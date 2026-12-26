@@ -280,8 +280,11 @@ export const App: React.FC = () => {
         {activeView === "detector" && (
           <section id="detector" style={{ paddingTop: '40px', paddingBottom: '60px' }}>
             <div style={{ marginBottom: '32px' }}>
-              <div className="section-label">Interactive Test Environment</div>
-              <h2 className="display-title">Real-Time Reaction Telemetry</h2>
+              <div className="section-label">Interactive Simulator</div>
+              <h2 className="display-title">Try the ML Model Yourself</h2>
+              <p style={{ fontSize: '14px', color: 'var(--dp-color-meta)', marginTop: '6px' }}>
+                1. Pick a pollutant on the left. &nbsp;2. Move the sliders. &nbsp;3. Watch how the 8 sensor lines react and what the model reads from them.
+              </p>
             </div>
 
             <div className="twelve-grid">
@@ -289,7 +292,7 @@ export const App: React.FC = () => {
               <div style={{ gridColumn: 'span 4' }}>
                 <div className="graphite-panel" style={{ marginBottom: '16px' }}>
                   <div className="section-label" style={{ marginBottom: '16px' }}>
-                    Emission Scenario
+                    Step 1 · Pick a Pollutant Scenario
                   </div>
                   
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -331,12 +334,12 @@ export const App: React.FC = () => {
                 {/* Variable Parameter Sliders */}
                 <div className="graphite-panel">
                   <div className="section-label" style={{ marginBottom: '16px' }}>
-                    Process Variables
+                    Step 2 · Adjust Air Conditions
                   </div>
 
                   <div style={{ marginBottom: '16px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', marginBottom: '6px' }}>
-                      <span style={{ color: 'var(--dp-color-meta)' }}>Particulate Load</span>
+                      <span style={{ color: 'var(--dp-color-meta)' }}>Amount in air (target)</span>
                       <span className="mono-value" style={{ color: 'var(--dp-color-bright)' }}>{concentration} μg/m³</span>
                     </div>
                     <input
@@ -409,9 +412,12 @@ export const App: React.FC = () => {
                 <div className="graphite-panel" style={{ marginBottom: '16px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                     <div>
-                      <div className="section-label">Multi-Channel Transduction</div>
+                      <div className="section-label">Step 3 · How the 8 Sensors React</div>
                       <div style={{ fontSize: '14px', color: 'var(--dp-color-bright)', fontWeight: 500 }}>
-                        Reaction Kinetics Waveform: R(t) / R₀
+                        Sensor Response Over 70 Seconds (higher line = stronger reaction)
+                      </div>
+                      <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '2px' }}>
+                        Air enters at 8s, stops at 45s. Click any sensor name below to highlight its line.
                       </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -435,13 +441,13 @@ export const App: React.FC = () => {
                   <div style={{ gridColumn: 'span 4' }}>
                     <div className="graphite-panel">
                       <div style={{ fontSize: '11px', color: 'var(--dp-color-meta)', marginBottom: '4px' }}>
-                        LSPR PEAK SHIFT (Δλ)
+                        OPTICAL SHIFT (FEATURE)
                       </div>
                       <div className="mono-value" style={{ fontSize: '20px', color: 'var(--dp-color-bright)' }}>
                         +{inference.lsprShiftNm} <span style={{ fontSize: '12px', color: 'var(--dp-color-meta)' }}>nm</span>
                       </div>
                       <div style={{ fontSize: '11px', color: 'var(--dp-color-meta)', marginTop: '4px' }}>
-                        Au nano-island optical resonance
+                        How much the gold sensor's light shifted
                       </div>
                     </div>
                   </div>
@@ -449,13 +455,13 @@ export const App: React.FC = () => {
                   <div style={{ gridColumn: 'span 4' }}>
                     <div className="graphite-panel">
                       <div style={{ fontSize: '11px', color: 'var(--dp-color-meta)', marginBottom: '4px' }}>
-                        REACTION RISE TIME (τ₉₀)
+                        RISE TIME (FEATURE)
                       </div>
                       <div className="mono-value" style={{ fontSize: '20px', color: 'var(--dp-color-bright)' }}>
                         {inference.responseTimeS} <span style={{ fontSize: '12px', color: 'var(--dp-color-meta)' }}>seconds</span>
                       </div>
                       <div style={{ fontSize: '11px', color: 'var(--dp-color-meta)', marginTop: '4px' }}>
-                        Desorption recovery: {inference.recoveryTimeS}s
+                        Time to reach peak · drops back in {inference.recoveryTimeS}s
                       </div>
                     </div>
                   </div>
@@ -463,13 +469,13 @@ export const App: React.FC = () => {
                   <div style={{ gridColumn: 'span 4' }}>
                     <div className="graphite-panel">
                       <div style={{ fontSize: '11px', color: 'var(--dp-color-meta)', marginBottom: '4px' }}>
-                        PEAK SHIFT AMPLITUDE
+                        PEAK HEIGHT (FEATURE)
                       </div>
                       <div className="mono-value" style={{ fontSize: '20px', color: 'var(--dp-color-bright)' }}>
                         +{inference.peakAmplitudePercent}%
                       </div>
                       <div style={{ fontSize: '11px', color: 'var(--dp-color-meta)', marginTop: '4px' }}>
-                        Max differential conductance
+                        Biggest jump across all 8 sensors
                       </div>
                     </div>
                   </div>
@@ -491,7 +497,7 @@ export const App: React.FC = () => {
                       textTransform: 'uppercase',
                       letterSpacing: '0.05em' 
                     }}>
-                      Automated SCADA Intervention
+                      Suggested Safety Action
                     </span>
                   </div>
                   <div style={{ fontSize: '14px', color: 'var(--dp-color-bright)', lineHeight: 1.5 }}>
