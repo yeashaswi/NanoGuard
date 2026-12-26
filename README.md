@@ -1,68 +1,47 @@
-# NanoGuard 🛡️
+# NanoGuard
 
-A simulation telemetry dashboard and machine learning study exploring industrial nanoparticle pollutant detection.
+**Can an 8-channel sensor array classify airborne industrial nanoparticles and estimate their mass concentration?**
 
----
+NanoGuard is an exploratory machine learning project modeling multi-channel chemical sensor responses ($\Delta R / R_0$) and optical extinction shifts to identify seven airborne pollutant classes and estimate mass concentration in $\mu\text{g/m}^3$.
 
-## What This Project Is
+[View the executed notebook on GitHub](NanoGuard.ipynb) · [Open in Google Colab](https://colab.research.google.com/github/yeashaswi/NanoGuard/blob/main/NanoGuard.ipynb)
 
-NanoGuard is an exploratory machine learning and data science project investigating how multi-channel sensor arrays could theoretically detect and quantify airborne nanoparticle emissions (such as metal oxides $\text{TiO}_2$, $\text{ZnO}$, and carbon soot) released in industrial flue gas.
+## What came out of the analysis
 
-The repository includes:
-- **Synthetic Sensor Kinetics Generator (`data/dataset_generator.py`):** Models simulated differential resistance responses ($\Delta R(t)/R_0$) and optical extinction shifts based on chemical adsorption kinetics.
-- **ML Models (`models/`):** A Random Forest classifier for pollutant identification and a Gradient Boosting regressor for mass concentration estimates ($\mu\text{g/m}^3$).
-- **Interactive Streamlit Dashboard (`app.py`):** A local dashboard to simulate sensor time-series, run inference, and visualize response curves.
-- **Web Frontend (`src/`):** A client-side web interface demonstrating telemetry monitoring.
-- **Curriculum Notes (`handbook/`):** A 6-part set of study notes exploring the theoretical physics, chemistry, and ML mathematics behind sensor arrays.
+- **3,000 simulated sensor events across 7 classes** (`Ag-NP`, `Carbon_Soot`, `Clean_Air`, `CuO`, `SiO2`, `TiO2`, `ZnO`) with **16 features** covering 8 sensor channels, kinetic curve descriptors, and ambient conditions.
+- **Pollutant classification (Random Forest, 150 trees):** Holdout accuracy **1.0000** (weighted F1 **1.0000**) and 5-fold CV accuracy **0.9983** on a stratified 80/20 split (`n = 600` holdout).
+- **Concentration estimation (Gradient Boosting Regressor):** Holdout R² **0.9704**, RMSE **12.50 $\mu\text{g/m}^3$**, and MAE **4.51 $\mu\text{g/m}^3$**.
+- **Top drivers:** Kinetic features (`recovery_time_s`, `response_time_s`, `reaction_slope`) and metal-oxide sensor channels dominate predictions; ambient controls (`temp_c`, `humidity_pct`, `flow_velocity_ms`) contribute minimal weight.
 
----
+## Pipeline and repository layout
 
-## ⚠️ Important Reality Check & Limitations
+| Component | Purpose |
+|---|---|
+| `NanoGuard.ipynb` | Executed notebook with EDA, sensor signature heatmap, confusion matrix, regression scatter plot, and feature importance charts. |
+| `data/dataset_generator.py` | Generates the synthetic 3,000-row dataset (`data/nanoparticle_reaction_dataset.csv`) from adsorption kinetics equations with Gaussian noise. |
+| `models/train.py` | Trains and serializes the Random Forest classifier, Gradient Boosting regressor, and `StandardScaler`. |
+| `models/inference.py` | Runs local prediction using saved `.joblib` artifacts. |
+| `app.py` | Interactive Streamlit dashboard to simulate sensor curves and run inference. |
+| `src/` | TypeScript/Vite web frontend demonstrating telemetry visualization. |
+| `tests/test_model_pipeline.py` | Basic verification tests for the ML pipeline. |
 
-1. **The Dataset is 100% Synthetic:** The data used to train and test these models is generated programmatically in `dataset_generator.py` using idealized mathematical formulas and Gaussian noise.
-2. **Why Test Accuracy is ~100%:** The benchmark metrics (e.g. 99.9%+ cross-validation score) occur because the test set follows the exact same mathematical equations used to generate the training set. This is a known artifact of synthetic data and does **not** indicate real-world performance.
-3. **No Physical Hardware Deployment:** The sensor array ($\text{SnO}_2$, $\text{WO}_3$, $\text{ZnO}$, LSPR nano-islands) has **not** been physically fabricated or field-tested in an actual industrial smoke stack or factory.
-4. **Real-World Complexities:** Real factory exhaust contains high moisture, sensor-poisoning contaminants, severe baseline drift, and temperature swings that would significantly reduce accuracy without active recalibration and physical filtering.
-5. **Educational Scope:** This project serves as an educational simulation of sensor telemetry and multi-channel signal processing.
+## Methodology & limitations
 
----
+1. **100% synthetic data:** The dataset is generated programmatically from idealized mathematical kinetics equations with Gaussian noise.
+2. **Interpreting high metrics:** Near-perfect accuracy and high R² reflect recovery of the simulation equations rather than real-world sensor performance. Physical lab deployment would require retraining on real telemetry accounting for drift, humidity cross-sensitivity, and particle mixtures.
 
-## Tech Stack
+## Reproduce the results
 
-- **Python:** Streamlit, scikit-learn, NumPy, Pandas, Plotly
-- **Web Frontend:** React, Vite, Tailwind CSS
-
----
-
-## How to Run
-
-### Python Streamlit Dashboard
+The notebook includes saved outputs and figures, so reviewers can read the complete analysis directly on GitHub without executing cells.
 
 ```bash
-# Set up virtual environment
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt  # or: pip install streamlit scikit-learn pandas plotly
-
-# Run tests
-python -m unittest tests/test_model_pipeline.py
-
-# Launch dashboard
+# Run the Streamlit dashboard
 streamlit run app.py
+
+# Or re-run the training pipeline
+python data/dataset_generator.py
+python models/train.py
 ```
-
-Open [http://localhost:8501](http://localhost:8501) in your browser.
-
-### Web Frontend
-
-```bash
-npm install
-npm run dev
-```
-
-Open [http://localhost:5173](http://localhost:5173) in your browser.
-
----
 
 ## License
 
