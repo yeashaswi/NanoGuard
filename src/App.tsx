@@ -112,19 +112,19 @@ export const App: React.FC = () => {
               className={activeView === "detector" ? "btn-primary" : "btn-secondary"}
               onClick={() => setActiveView("detector")}
             >
-              Live Telemetry
+              Simulator
             </button>
             <button 
               className={activeView === "batch" ? "btn-primary" : "btn-secondary"}
               onClick={() => setActiveView("batch")}
             >
-              Batch Audit
+              Test Samples
             </button>
             <button 
               className={activeView === "handbook" ? "btn-primary" : "btn-secondary"}
               onClick={() => setActiveView("handbook")}
             >
-              Handbook
+              Notes
             </button>
           </div>
         </header>
@@ -416,8 +416,8 @@ export const App: React.FC = () => {
                       <div style={{ fontSize: '14px', color: 'var(--dp-color-bright)', fontWeight: 500 }}>
                         Sensor Response Over 70 Seconds (higher line = stronger reaction)
                       </div>
-                      <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '2px' }}>
-                        Air enters at 8s, stops at 45s. Click any sensor name below to highlight its line.
+                      <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '4px', maxWidth: '520px', lineHeight: 1.5 }}>
+                        Why 8 lines? No single sensor can tell all 7 pollutants apart on its own. Each pollutant leaves a different fingerprint across these 8 sensors — the ML model reads all 8 heights plus how fast they rise and drop (air enters at 8s, stops at 45s) to predict both the pollutant and how much is in the air. Click any sensor below to highlight it.
                       </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -645,49 +645,15 @@ export const App: React.FC = () => {
           </section>
         )}
 
-        {/* RULED FOOTER */}
-        <footer className="ruled-row" style={{ marginTop: '80px' }}>
-          <div className="twelve-grid">
-            <div style={{ gridColumn: 'span 4' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <span className="live-signal" />
-                <span style={{ fontFamily: 'var(--dp-typography-face)', fontWeight: 600, color: 'var(--dp-color-bright)' }}>
-                  NanoGuard Telemetry
-                </span>
-              </div>
-              <p style={{ fontSize: '12px', color: 'var(--dp-color-meta)', maxWidth: '280px' }}>
-                Multi-channel reaction kinetics & surface plasmon resonance machine learning telemetry for industrial nanoparticle pollution monitoring.
-              </p>
+        {/* SIMPLE HONEST FOOTER */}
+        <footer className="ruled-row" style={{ marginTop: '72px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', fontSize: '13px', color: 'var(--dp-color-meta)' }}>
+            <div>
+              <strong style={{ color: 'var(--dp-color-bright)', fontWeight: 500 }}>NanoGuard</strong> · Synthetic sensor ML demo by Yashaswi Vunnam (26BCE0718)
             </div>
-
-            <div style={{ gridColumn: 'span 3' }}>
-              <div className="section-label">Architecture</div>
-              <ul style={{ listStyle: 'none', fontSize: '13px', lineHeight: 1.8 }}>
-                <li><a href="#detector" style={{ color: 'var(--dp-color-read)', textDecoration: 'none' }}>8-Channel Transducers</a></li>
-                <li><a href="#detector" style={{ color: 'var(--dp-color-read)', textDecoration: 'none' }}>Random Forest Classifier</a></li>
-                <li><a href="#detector" style={{ color: 'var(--dp-color-read)', textDecoration: 'none' }}>Gradient Boosted Regressor</a></li>
-                <li><a href="#detector" style={{ color: 'var(--dp-color-read)', textDecoration: 'none' }}>LSPR Optical Resonator</a></li>
-              </ul>
-            </div>
-
-            <div style={{ gridColumn: 'span 3' }}>
-              <div className="section-label">Curriculum Books</div>
-              <ul style={{ listStyle: 'none', fontSize: '13px', lineHeight: 1.8 }}>
-                <li><span style={{ color: 'var(--dp-color-read)' }}>Book 1: Physics & Chemistry</span></li>
-                <li><span style={{ color: 'var(--dp-color-read)' }}>Book 2: Sensor Arrays</span></li>
-                <li><span style={{ color: 'var(--dp-color-read)' }}>Book 3: Machine Learning</span></li>
-                <li><span style={{ color: 'var(--dp-color-read)' }}>Book 4: Dataset Synthesis</span></li>
-              </ul>
-            </div>
-
-            <div style={{ gridColumn: 'span 2' }}>
-              <div className="section-label">Standards</div>
-              <ul style={{ listStyle: 'none', fontSize: '12px', fontFamily: 'var(--dp-typography-mono)', lineHeight: 1.8, color: 'var(--dp-color-meta)' }}>
-                <li>CPCB Stack Norms</li>
-                <li>OSHA PEL Limits</li>
-                <li>WHO Air Quality</li>
-                <li>Modbus RTU / SCADA</li>
-              </ul>
+            <div style={{ display: 'flex', gap: '20px' }}>
+              <a href="https://github.com/yeashaswi/NanoGuard" target="_blank" rel="noreferrer" style={{ color: 'var(--dp-color-read)', textDecoration: 'none' }}>GitHub Repo</a>
+              <a href="https://github.com/yeashaswi/NanoGuard/blob/main/NanoGuard.ipynb" target="_blank" rel="noreferrer" style={{ color: 'var(--dp-color-read)', textDecoration: 'none' }}>Notebook (.ipynb)</a>
             </div>
           </div>
         </footer>
