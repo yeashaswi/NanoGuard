@@ -29,13 +29,13 @@ The dataset (`data/nanoparticle_reaction_dataset.csv`) is **synthetic** — gene
 - `NanoGuard.ipynb` — executed notebook with EDA, sensor heatmap, train/test comparison, confusion matrix, regression plot, and feature importance.
 - `data/dataset_generator.py` — synthetic dataset generator.
 - `models/train.py` & `models/inference.py` — training and local inference scripts.
-- `app.py` — Streamlit dashboard to test simulated curves interactively.
-- `src/` — Vite/TypeScript frontend for viewing simulated telemetry.
+- `src/` — Vite/TypeScript web frontend deployed on Vercel for viewing simulated telemetry.
 
 ## Running locally
 
 ```bash
-streamlit run app.py
+npm install
+npm run dev
 ```
 
 ## License
