@@ -19,7 +19,7 @@ export const App: React.FC = () => {
   const [humidity, setHumidity] = useState<number>(currentPreset.defaultHum);
   const [flowSpeed, setFlowSpeed] = useState<number>(currentPreset.defaultFlow);
   const [activeChannel, setActiveChannel] = useState<string>("s4_au_nano");
-  const [activeView, setActiveView] = useState<"detector" | "batch" | "handbook">("detector");
+  const [activeView, setActiveView] = useState<"detector" | "batch">("detector");
 
   // Synchronize when preset changes
   const handlePresetChange = (presetId: string) => {
@@ -120,12 +120,6 @@ export const App: React.FC = () => {
             >
               Test Samples
             </button>
-            <button 
-              className={activeView === "handbook" ? "btn-primary" : "btn-secondary"}
-              onClick={() => setActiveView("handbook")}
-            >
-              Notes
-            </button>
           </div>
         </header>
 
@@ -165,8 +159,8 @@ export const App: React.FC = () => {
                 <a href="#detector" className="btn-primary" onClick={() => setActiveView("detector")}>
                   Inspect Active Telemetry
                 </a>
-                <a href="#handbook" className="btn-secondary" onClick={() => setActiveView("handbook")}>
-                  Read Technical Curriculum
+                <a href="https://github.com/yeashaswi/NanoGuard/blob/main/NanoGuard.ipynb" target="_blank" rel="noreferrer" className="btn-secondary">
+                  View ML Notebook
                 </a>
               </div>
             </div>
@@ -564,83 +558,6 @@ export const App: React.FC = () => {
                   ))}
                 </tbody>
               </table>
-            </div>
-          </section>
-        )}
-
-        {/* SECTION 3: TECHNICAL CURRICULUM (HANDBOOK) */}
-        {activeView === "handbook" && (
-          <section id="handbook" style={{ paddingTop: '40px', paddingBottom: '60px' }}>
-            <div style={{ marginBottom: '32px' }}>
-              <div className="section-label">First-Principles Educational Curriculum</div>
-              <h2 className="display-title">Curriculum Modules & Reference Books</h2>
-              <p style={{ color: 'var(--dp-color-read)', marginTop: '8px', maxWidth: '640px' }}>
-                Complete reference guides written to help you replicate this machine learning telemetry system from first principles.
-              </p>
-            </div>
-
-            <div className="twelve-grid">
-              {[
-                {
-                  number: "BOOK 01",
-                  title: "Physics, Nanotoxicology & Reaction Chemistry",
-                  desc: "Specific surface area scaling, d⁶ Rayleigh scattering limits, heterogeneous catalysis, oxygen chemisorption band bending, and LSPR dielectric shifts.",
-                  file: "handbook/BOOK_01_PHYSICS_AND_REACTION_CHEMISTRY.md"
-                },
-                {
-                  number: "BOOK 02",
-                  title: "Sensor Arrays & Signal Engineering",
-                  desc: "Cross-reactive sensing arrays, material physics of 8 channels (SnO₂, WO₃, rGO, Au nano, CNT, In₂O₃, Pt-TiO₂, ZnO NW), transient feature extraction, and humidity compensation.",
-                  file: "handbook/BOOK_02_SENSOR_ARRAYS_AND_SIGNAL_ENGINEERING.md"
-                },
-                {
-                  number: "BOOK 03",
-                  title: "Machine Learning from First Principles",
-                  desc: "Decision trees, Gini impurity, Random Forest bagging & subspace sampling proofs, Gradient Boosting residual learning, and evaluation metrics (R², RMSE, ROC-AUC).",
-                  file: "handbook/BOOK_03_MACHINE_LEARNING_FROM_FIRST_PRINCIPLES.md"
-                },
-                {
-                  number: "BOOK 04",
-                  title: "Dataset Curation & Synthetic Kinetics",
-                  desc: "Sourcing open datasets from UCI, Zenodo, and Mendeley; formulating Langmuir differential equations, Arrhenius rate kinetics, and injecting realistic ADC sensor noise.",
-                  file: "handbook/BOOK_04_DATASET_CURATION_AND_SYNTHESIS.md"
-                },
-                {
-                  number: "BOOK 05",
-                  title: "Production Systems, SCADA & Regulatory Triage",
-                  desc: "CPCB and OSHA emission limits, 4-tier automated hazard escalation matrix, class-specific mitigation actions (ESP voltage ramp, pulse-jet clearing), and Modbus/MQTT edge integration.",
-                  file: "handbook/BOOK_05_PRODUCTION_SYSTEMS_AND_REGULATORY_SCADA.md"
-                },
-                {
-                  number: "BOOK 06",
-                  title: "Step-by-Step Code Replication Guide",
-                  desc: "Complete end-to-end coding tutorial: environment setup, writing the simulator, model training pipeline, unit tests, and production web deployment.",
-                  file: "handbook/BOOK_06_STEP_BY_STEP_REPLICATION_GUIDE.md"
-                }
-              ].map((book, idx) => (
-                <div key={idx} style={{ gridColumn: 'span 6' }}>
-                  <div className="graphite-panel" style={{ height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                    <div>
-                      <div className="section-label">{book.number}</div>
-                      <h3 style={{ fontSize: '18px', color: 'var(--dp-color-bright)', fontWeight: 500, marginBottom: '8px' }}>
-                        {book.title}
-                      </h3>
-                      <p style={{ fontSize: '13px', color: 'var(--dp-color-read)', lineHeight: 1.5, marginBottom: '16px' }}>
-                        {book.desc}
-                      </p>
-                    </div>
-                    <div style={{ 
-                      fontSize: '11px', 
-                      fontFamily: 'var(--dp-typography-mono)', 
-                      color: 'var(--dp-color-meta)',
-                      borderTop: '1px solid var(--dp-color-hairline)',
-                      paddingTop: '10px'
-                    }}>
-                      Path: {book.file}
-                    </div>
-                  </div>
-                </div>
-              ))}
             </div>
           </section>
         )}
