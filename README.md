@@ -1,5 +1,8 @@
 # NanoGuard
 
+**Name:** Yashaswi Vunnam  
+**Registration Number:** 26BCE0718
+
 A small ML project testing whether readings from an 8-channel chemical sensor array (plus basic curve timings like response/recovery time and slope) can classify 7 airborne nanoparticle types and estimate their concentration (µg/m³).
 
 [View the notebook on GitHub](NanoGuard.ipynb) · [Open in Google Colab](https://colab.research.google.com/github/yeashaswi/NanoGuard/blob/main/NanoGuard.ipynb)
