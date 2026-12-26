@@ -1,46 +1,38 @@
 # NanoGuard
 
-**Can an 8-channel sensor array classify airborne industrial nanoparticles and estimate their mass concentration?**
+A small ML project testing whether readings from an 8-channel chemical sensor array (plus basic curve timings like response/recovery time and slope) can classify 7 airborne nanoparticle types and estimate their concentration (µg/m³).
 
-NanoGuard is an exploratory machine learning project modeling multi-channel chemical sensor responses ($\Delta R / R_0$) and optical extinction shifts to identify seven airborne pollutant classes and estimate mass concentration in $\mu\text{g/m}^3$.
+[View the notebook on GitHub](NanoGuard.ipynb) · [Open in Google Colab](https://colab.research.google.com/github/yeashaswi/NanoGuard/blob/main/NanoGuard.ipynb)
 
-[View the executed notebook on GitHub](NanoGuard.ipynb) · [Open in Google Colab](https://colab.research.google.com/github/yeashaswi/NanoGuard/blob/main/NanoGuard.ipynb)
+## Results
 
-## What came out of the analysis
+I kept the models simple and capped tree depth to avoid overfitting, then checked train vs. test scores on a stratified 80/20 split (`n = 600` test rows out of `3,000` total):
 
-- **3,000 simulated sensor events across 7 classes** (`Ag-NP`, `Carbon_Soot`, `Clean_Air`, `CuO`, `SiO2`, `TiO2`, `ZnO`) with **16 features** covering 8 sensor channels, kinetic curve descriptors, and ambient conditions.
-- **Pollutant classification (Random Forest, 150 trees):** Holdout accuracy **1.0000** (weighted F1 **1.0000**) and 5-fold CV accuracy **0.9983** on a stratified 80/20 split (`n = 600` holdout).
-- **Concentration estimation (Gradient Boosting Regressor):** Holdout R² **0.9704**, RMSE **12.50 $\mu\text{g/m}^3$**, and MAE **4.51 $\mu\text{g/m}^3$**.
-- **Top drivers:** Kinetic features (`recovery_time_s`, `response_time_s`, `reaction_slope`) and metal-oxide sensor channels dominate predictions; ambient controls (`temp_c`, `humidity_pct`, `flow_velocity_ms`) contribute minimal weight.
+| Task | Model | Train | Test |
+|---|---|---:|---:|
+| Classification (baseline) | Logistic Regression (`C=0.5`) | 1.0000 | 0.9983 |
+| Classification | Random Forest (`max_depth=6`, `min_samples_leaf=5`) | 0.9933 | 0.9867 (5-fold CV: 0.9892) |
+| Regression (baseline) | Ridge (`alpha=1.0`) | R² 0.9789 | R² 0.9776 |
+| Regression | Gradient Boosting (`max_depth=3`, `min_samples_leaf=5`) | R² 0.9934 | R² 0.9749 (MAE: 5.50 µg/m³) |
 
-## Pipeline and repository layout
+Train and test stay close, so the models generalize cleanly on this split.
 
-| Component | Purpose |
-|---|---|
-| `NanoGuard.ipynb` | Executed notebook with EDA, sensor signature heatmap, confusion matrix, regression scatter plot, and feature importance charts. |
-| `data/dataset_generator.py` | Generates the synthetic 3,000-row dataset (`data/nanoparticle_reaction_dataset.csv`) from adsorption kinetics equations with Gaussian noise. |
-| `models/train.py` | Trains and serializes the Random Forest classifier, Gradient Boosting regressor, and `StandardScaler`. |
-| `models/inference.py` | Runs local prediction using saved `.joblib` artifacts. |
-| `app.py` | Interactive Streamlit dashboard to simulate sensor curves and run inference. |
-| `src/` | TypeScript/Vite web frontend demonstrating telemetry visualization. |
-| `tests/test_model_pipeline.py` | Basic verification tests for the ML pipeline. |
+## Honest limitation
 
-## Methodology & limitations
+The dataset (`data/nanoparticle_reaction_dataset.csv`) is **synthetic** — generated in `data/dataset_generator.py` from idealized sensor response curves with Gaussian noise. That's why even simple linear baselines score very high. Real lab sensors with drift, humidity swings, and mixed pollutants would be much harder and need real collected data.
 
-1. **100% synthetic data:** The dataset is generated programmatically from idealized mathematical kinetics equations with Gaussian noise.
-2. **Interpreting high metrics:** Near-perfect accuracy and high R² reflect recovery of the simulation equations rather than real-world sensor performance. Physical lab deployment would require retraining on real telemetry accounting for drift, humidity cross-sensitivity, and particle mixtures.
+## Files
 
-## Reproduce the results
+- `NanoGuard.ipynb` — executed notebook with EDA, sensor heatmap, train/test comparison, confusion matrix, regression plot, and feature importance.
+- `data/dataset_generator.py` — synthetic dataset generator.
+- `models/train.py` & `models/inference.py` — training and local inference scripts.
+- `app.py` — Streamlit dashboard to test simulated curves interactively.
+- `src/` — Vite/TypeScript frontend for viewing simulated telemetry.
 
-The notebook includes saved outputs and figures, so reviewers can read the complete analysis directly on GitHub without executing cells.
+## Running locally
 
 ```bash
-# Run the Streamlit dashboard
 streamlit run app.py
-
-# Or re-run the training pipeline
-python data/dataset_generator.py
-python models/train.py
 ```
 
 ## License
