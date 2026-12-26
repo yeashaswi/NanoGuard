@@ -416,8 +416,8 @@ export const App: React.FC = () => {
                       <div style={{ fontSize: '14px', color: 'var(--dp-color-bright)', fontWeight: 500 }}>
                         Sensor Response Over 70 Seconds (higher line = stronger reaction)
                       </div>
-                      <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '4px', maxWidth: '520px', lineHeight: 1.5 }}>
-                        Why 8 lines? No single sensor can tell all 7 pollutants apart on its own. Each pollutant leaves a different fingerprint across these 8 sensors — the ML model reads all 8 heights plus how fast they rise and drop (air enters at 8s, stops at 45s) to predict both the pollutant and how much is in the air. Click any sensor below to highlight it.
+                      <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '4px', maxWidth: '560px', lineHeight: 1.55 }}>
+                        How to read this (like an electronic nose): a high line means that sensor reacts strongly to this pollutant; a low line means it barely reacts. The exact mix of highs and lows tells the ML model which pollutant it is, and the overall height tells it how much is in the air. (Air enters at 8s, stops at 45s — click any sensor below to highlight it.)
                       </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
