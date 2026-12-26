@@ -103,7 +103,7 @@ export const App: React.FC = () => {
               borderLeft: '1px solid var(--dp-color-hairline)',
               paddingLeft: '12px'
             }}>
-              SCADA v2.4
+              ML Demo · Synthetic Data
             </span>
           </div>
 
@@ -134,19 +134,32 @@ export const App: React.FC = () => {
           <div className="twelve-grid">
             {/* Opening Statement (Columns 1 to 7) */}
             <div style={{ gridColumn: 'span 7' }}>
-              <div className="section-label">Industrial Emission Telemetry</div>
+              <div className="section-label">Airborne Pollutant ML Demo</div>
               <h1 className="display-hero" style={{ marginBottom: '24px' }}>
-                Detect factory nanoparticles through reaction kinetics.
+                See how sensor curves help an ML model identify air pollutants.
               </h1>
               <p style={{ 
                 fontSize: '17px', 
                 lineHeight: 1.6, 
                 color: 'var(--dp-color-read)',
                 maxWidth: '540px',
-                marginBottom: '32px'
+                marginBottom: '20px'
               }}>
-                Conventional optical particle counters cannot see sub-100nm particles escaping industrial stacks. NanoGuard measures catalytic surface reaction dynamics and localized plasmon resonance shifts to classify pollutants and quantify concentrations in real time.
+                Pick a simulated pollutant below and adjust the sliders. Watch how the 8 sensor channels respond, then check whether the model gets both the pollutant type and its concentration (µg/m³) right.
               </p>
+              <div style={{
+                fontSize: '13px',
+                lineHeight: 1.55,
+                color: 'var(--dp-color-meta)',
+                maxWidth: '540px',
+                marginBottom: '28px',
+                padding: '12px 14px',
+                border: '1px solid var(--dp-color-hairline)',
+                borderRadius: '6px',
+                background: 'rgba(255,255,255,0.02)'
+              }}>
+                What to look for: <span style={{ color: 'var(--dp-color-read)' }}>1)</span> Does the predicted species match your scenario? <span style={{ color: 'var(--dp-color-read)' }}>2)</span> How close is the predicted concentration to your slider? <span style={{ color: 'var(--dp-color-read)' }}>3)</span> Does the safety badge flip when concentration crosses the limit?
+              </div>
               
               <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
                 <a href="#detector" className="btn-primary" onClick={() => setActiveView("detector")}>
@@ -226,37 +239,37 @@ export const App: React.FC = () => {
             <div className="twelve-grid">
               <div style={{ gridColumn: 'span 3' }}>
                 <div className="mono-value" style={{ fontSize: '28px', color: 'var(--dp-color-bright)', fontWeight: 400 }}>
-                  100.0%
+                  98.7%
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '4px' }}>
-                  Identification Accuracy (5-Fold CV: 99.88%)
+                  Test accuracy (depth-limited RF) — how often it names the right pollutant
                 </div>
               </div>
 
               <div style={{ gridColumn: 'span 3' }}>
                 <div className="mono-value" style={{ fontSize: '28px', color: 'var(--dp-color-bright)', fontWeight: 400 }}>
-                  0.9595
+                  0.93 R²
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '4px' }}>
-                  R² Concentration Fit (MAE: 4.91 μg/m³)
+                  Concentration fit (avg error ±7.2 μg/m³ on held-out test data)
                 </div>
               </div>
 
               <div style={{ gridColumn: 'span 3' }}>
                 <div className="mono-value" style={{ fontSize: '28px', color: 'var(--dp-color-bright)', fontWeight: 400 }}>
-                  &lt; 100 nm
+                  7 Classes
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '4px' }}>
-                  Sub-diffraction Rayleigh horizon detection
+                  Clean air + 6 simulated nanoparticle types to tell apart
                 </div>
               </div>
 
               <div style={{ gridColumn: 'span 3' }}>
                 <div className="mono-value" style={{ fontSize: '28px', color: 'var(--dp-color-bright)', fontWeight: 400 }}>
-                  8 Channels
+                  8 Sensors
                 </div>
                 <div style={{ fontSize: '12px', color: 'var(--dp-color-meta)', marginTop: '4px' }}>
-                  Orthogonal metal-oxide & plasmonic transducers
+                  Each reacts differently — giving the model a unique fingerprint
                 </div>
               </div>
             </div>
